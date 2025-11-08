@@ -45,7 +45,7 @@ class GeminiEmbeddingService:
         try:
             result = client.models.embed_content(
                 model=self.model_name,
-                content=text
+                contents=text
             )
             
             embedding = result.embeddings[0].values if hasattr(result, 'embeddings') else result['embedding']
