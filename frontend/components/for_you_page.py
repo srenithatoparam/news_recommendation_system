@@ -97,14 +97,14 @@ def render_for_you_page(recommendation_engine):
         
         categories = [
             'Artificial Intelligence', 'Blockchain', 'Health & Wellness',
-            'Blockchain', 'Space Excellence', 'Sustainable Living',
+            'Space Exploration', 'Space Excellence', 'Sustainable Living',
             'Quantum Computing', 'Global Politics', 'Esports'
         ]
         
         cols = st.columns(3)
         for idx, category in enumerate(categories):
             with cols[idx % 3]:
-                st.button(category, key=f"cat_{category}", use_container_width=True)
+                st.button(category, key=f"cat_{category}_{idx}", use_container_width=True)
     
     with col_side:
         st.markdown("## Trending News")
