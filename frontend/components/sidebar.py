@@ -24,6 +24,7 @@ def render_sidebar():
             ("User Profile", "👤"),
             ("Settings", "⚙️"),
             ("Admin Dashboard", "📊"),
+            ("Add Article", "➕"),
         ]
         
         page = st.session_state.get('page', 'For You')

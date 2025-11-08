@@ -178,3 +178,7 @@ elif st.session_state.page == 'Settings':
 elif st.session_state.page == 'Admin Dashboard':
     from frontend.components.admin_dashboard import render_admin_dashboard
     render_admin_dashboard()
+
+elif st.session_state.page == 'Add Article':
+    from frontend.components.add_article_page import render_add_article_page
+    render_add_article_page()

@@ -2,6 +2,7 @@ import numpy as np
 from typing import List, Dict
 from sklearn.metrics.pairwise import cosine_similarity
 from datetime import datetime
+from backend.services.click_tracker import log_recommendation
 
 class RecommendationEngine:
     """
@@ -102,6 +103,24 @@ class RecommendationEngine:
             lrcg_scores=lrcg_scores,
             gnn_scores=gnn_scores
         )
+        
+        for article in ranked_articles[:top_k]:
+            try:
+                user_id_int = int(user_id) if user_id.isdigit() else 1
+                explanation = self.fusion_model.explain_score(article.get('score_breakdown', {}))
+                
+                log_recommendation(
+                    user_id=user_id_int,
+                    article_id=article['id'],
+                    recommendation_score=article.get('fusion_score', 0.0),
+                    semantic_score=article.get('score_breakdown', {}).get('sneg', 0.0),
+                    gnn_score=article.get('score_breakdown', {}).get('gnn', 0.0),
+                    llm_score=article.get('score_breakdown', {}).get('lrcg', 0.0),
+                    federated_score=article.get('score_breakdown', {}).get('pfue', 0.0),
+                    explanation=explanation
+                )
+            except Exception as e:
+                print(f"Error logging recommendation: {e}")
         
         return ranked_articles[:top_k]
     

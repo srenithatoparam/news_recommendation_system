@@ -1,5 +1,11 @@
 import streamlit as st
 from datetime import datetime
+import sys
+import os
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+
+from backend.db.models import get_session, User
+from backend.services.click_tracker import track_click
 
 def render_news_card(article, show_score=True, show_explanation=False):
     """
@@ -27,10 +33,24 @@ def render_news_card(article, show_score=True, show_explanation=False):
     
     with col1:
         if st.button("👍 Like", key=f"like_{article.get('id')}_{id(article)}", use_container_width=True):
+            session = get_session()
+            try:
+                user = session.query(User).filter_by(username=st.session_state.current_user).first()
+                if user:
+                    track_click(user.id, article.get('id'), liked=True, duration=60.0)
+            finally:
+                session.close()
             st.success("Liked!")
     
     with col2:
         if st.button("🔖 Save", key=f"save_{article.get('id')}_{id(article)}", use_container_width=True):
+            session = get_session()
+            try:
+                user = session.query(User).filter_by(username=st.session_state.current_user).first()
+                if user:
+                    track_click(user.id, article.get('id'), bookmarked=True, duration=30.0)
+            finally:
+                session.close()
             st.success("Saved!")
     
     with col3:
